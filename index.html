@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>真・クソUI病棟 ＆ 宇宙UDクリニック｜情報I 第2章（p.44〜47）</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;800&family=M+PLUS+Rounded+1c:wght@500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./lego-base.css">
+    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="./lego-suite.css">
+</head>
+<body>
+    <!-- 常駐クリニックヘッダー -->
+    <header class="clinic-header">
+        <div class="header-left">
+            <span class="clinic-pill">🏥 病棟24時</span>
+            <h1 class="header-title">真・クソUI病棟 ＆ 宇宙UDクリニック</h1>
+            <span class="ch-tag">第2章 p.44〜47</span>
+        </div>
+        <div class="header-right">
+            <span class="bgm-credit">BGM: 魔王魂</span>
+            <button type="button" id="btn-secret-hamburger" class="btn-secret-ham hidden" title="隠されたメニュー">☰</button>
+            <button type="button" id="btn-suite-mock" class="btn-ng-pill">📋 共通テスト演習</button>
+            <button type="button" id="btn-suite-hub" class="btn-ng-pill">🔥 特訓＆推し</button>
+            <button type="button" id="btn-open-ng" class="btn-ng-pill">🕵️ 図鑑 <span id="hdr-ng-cnt">0/4</span></button>
+            <button type="button" id="btn-audio" class="btn-audio">🔇 消音中</button>
+            <button type="button" id="btn-home" class="btn-home">🏠 タイトル</button>
+        </div>
+    </header>
+
+    <!-- 病棟カルテ実況ライブバー ＋ リアルタイム「イライラ心電図」モニター -->
+    <div id="live-ticker-bar" class="live-ticker-bar">
+        <div class="live-metrics">
+            <div class="ecg-mini-box" title="イライラ心電図モニター">
+                <canvas id="ecg-canvas" width="96" height="24" aria-label="イライラ心電図波形"></canvas>
+                <span class="ecg-bpm">💓 <strong id="live-bpm">72</strong> BPM</span>
+            </div>
+            <span class="live-metric">💚 満足度 <strong id="live-rating">48.0%</strong></span>
+            <span class="live-metric combo">🔥 <strong id="live-combo">0</strong></span>
+        </div>
+        <div class="live-chat-wrap">
+            <span class="live-chat-badge">WARD LIVE</span>
+            <span id="live-chat-msg" class="live-chat-msg">患者エイリアン：この病院のボタン全部罠だらけピポ…</span>
+        </div>
+        <div id="live-heart-layer" class="live-heart-layer" aria-hidden="true"></div>
+    </div>
+
+    <!-- ステージ進行バー -->
+    <nav id="stage-nav" class="stage-nav hidden" aria-label="ステージ切替">
+        <button type="button" class="stage-pill" data-stage="1">1. クソUI6つの罠</button>
+        <button type="button" class="stage-pill" data-stage="2">2. 新紙幣UD＆JIS制作</button>
+        <button type="button" class="stage-pill" data-stage="3">3. 色覚・読上・4項目実験</button>
+        <button type="button" class="stage-pill" data-stage="4">4. 6大概念診療所</button>
+        <button type="button" class="stage-pill" data-stage="5">5. 共テ実践8問</button>
+        <button type="button" class="stage-pill pill-blitz" data-stage="blitz">⚡ 30秒早押し</button>
+    </nav>
+
+    <main class="app-main">
+        <!-- ==================== タイトル画面 ==================== -->
+        <section id="screen-title" class="screen active">
+            <div class="comic-card">
+                <div class="hero-wrap">
+                    <img src="./hero_clinic.jpg" alt="真・クソUI病棟＆宇宙UDクリニック タイトルイラスト" class="hero-img">
+                    <span class="hero-badge">CH.2 POP MEDICAL LAB // p.44〜47</span>
+                </div>
+
+                <div class="doc-speech">
+                    <img src="./doctor_avatar.jpg" alt="脱力白衣猫ドクター" class="avatar-sm">
+                    <div class="speech-body">
+                        <div class="speech-name">脱力白衣猫ドクター（時給1,100円の当直医）</div>
+                        <p>「主観的すぎるネコCAPTCHAと逃げる退院ボタンの病棟から脱出するニャ…神UIへ整形手術してコタツで14時間寝たいニャ…」</p>
+                    </div>
+                </div>
+
+                <!-- 全冠コレクション＆自己ベストバー -->
+                <div class="trophy-bar">
+                    <div class="trophy-item"><span>⭐ 全冠進捗</span><strong id="stat-stars">0 / 5</strong></div>
+                    <div class="trophy-item"><span>⏱️ 8問最速満点</span><strong id="stat-best-time">--</strong></div>
+                    <div class="trophy-item"><span>⚡ 30秒早押し最高</span><strong id="stat-blitz-best">0 pts</strong></div>
+                    <div class="trophy-item"><span>🕵️ やらかし図鑑</span><strong id="stat-ng-count">0 / 4</strong></div>
+                </div>
+
+                <div class="roadmap-grid">
+                    <button type="button" class="rm-chip" data-jump="1"><strong>LAB 1 <span class="rm-star" id="rm-star-1"></span></strong><span>クソUI6罠＆神UI整形</span></button>
+                    <button type="button" class="rm-chip" data-jump="2"><strong>LAB 2 <span class="rm-star" id="rm-star-2"></span></strong><span>新紙幣UD＆JIS制作</span></button>
+                    <button type="button" class="rm-chip" data-jump="3"><strong>LAB 3 <span class="rm-star" id="rm-star-3"></span></strong><span>色覚・読上・4項目実験</span></button>
+                    <button type="button" class="rm-chip" data-jump="4"><strong>LAB 4 <span class="rm-star" id="rm-star-4"></span></strong><span>6大デザイン概念</span></button>
+                    <button type="button" class="rm-chip rm-exam" data-jump="5"><strong>FINAL <span class="rm-star" id="rm-star-5"></span></strong><span>共通テスト実践 8問</span></button>
+                </div>
+
+                <div class="title-actions">
+                    <button type="button" id="btn-start-all" class="btn-primary-glow">▶ クソUI病棟へ入場する！</button>
+                    <button type="button" id="btn-start-blitz" class="btn-blitz">⚡ 30秒・用語早押し＆混同特訓</button>
+                    <button type="button" id="btn-jump-exam" class="btn-ghost">📝 共通テスト8問だけ挑戦</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== STAGE 1: 伝説のクソUI病棟 6つの罠＋神UI整形手術 ==================== -->
+        <section id="screen-stage1" class="screen">
+            <div class="comic-card">
+                <div class="stage-top-bar">
+                    <div>
+                        <span class="stage-kicker">LAB 1 // p.47（患者：液体化進行中のトラ猫）</span>
+                        <h2 id="s1-trap-title" class="stage-heading">罠 1 / 6：ナースコール</h2>
+                    </div>
+                    <div id="s1-progress" class="badge-counter">罠 1 / 6</div>
+                </div>
+
+                <div id="s1-instruction" class="clinic-notice"></div>
+
+                <!-- クソUIアリーナ（神UI整形手術ボタンを押すとここでビフォーアフター変身！） -->
+                <div id="s1-arena" class="kuso-arena"></div>
+
+                <!-- 罠突破後の解説＋神UI整形手術ボックス -->
+                <div id="s1-exp-box" class="exp-inline hidden">
+                    <div id="s1-exp-title" class="exp-inline-title"></div>
+                    <p id="s1-exp-text" class="exp-inline-text"></p>
+                    <div class="exp-actions">
+                        <button type="button" id="btn-s1-surgery" class="btn-surgery">🪄 ワンタップで「神UI」へ整形手術する！</button>
+                        <button type="button" id="btn-s1-next" class="btn-primary-glow">次の罠へ進む ▶</button>
+                    </div>
+                </div>
+
+                <div class="doc-toast">
+                    <img src="./doctor_avatar.jpg" alt="白衣猫ドクター" class="avatar-xs">
+                    <p id="s1-feedback-text">悪意あるUIに騙されずに突破するニャ！（わざと罠を踏むと心電図が暴れて「やらかし図鑑 4/4」も埋まるニャ…）</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== STAGE 2: 新紙幣UD ＆ JIS仕分け ＋ 宇宙人向けJIS標識ビルダー ==================== -->
+        <section id="screen-stage2" class="screen">
+            <div class="comic-card">
+                <div class="stage-top-bar">
+                    <div>
+                        <span class="stage-kicker">LAB 2 // p.45（2025共テ模試直結！）</span>
+                        <h2 id="s2-title" class="stage-heading">新紙幣＆日用品「UD vs 偽造防止」鑑定ラボ</h2>
+                    </div>
+                    <div id="s2-progress" class="badge-counter">0 / 6 鑑定済み</div>
+                </div>
+
+                <!-- Round 1 & 2: 仕分けモード -->
+                <div id="s2-sort-wrap">
+                    <div class="mission-bar">
+                        <span class="mission-step active" id="s2-step1">① 下のアイテムカードをタップ</span>
+                        <span class="mission-arrow">▶</span>
+                        <span class="mission-step" id="s2-step2">② 上の対応ラックへ装着！</span>
+                    </div>
+                    <div id="s2-racks" class="racks-grid"></div>
+                    <div class="tray-box">
+                        <div class="tray-label">📦 鑑定待ちカード（タップして選択）</div>
+                        <div id="s2-tray" class="card-tray"></div>
+                    </div>
+                </div>
+
+                <!-- Round 3: 宇宙人向けJISピクトグラム標識ビルダー -->
+                <div id="s2-builder-wrap" class="hidden">
+                    <div id="jis-mission-text" class="clinic-notice"></div>
+                    <div class="jis-workbench">
+                        <div class="jis-preview-col">
+                            <div id="jis-sign-canvas" class="jis-sign-frame frame-none">
+                                <span id="jis-sign-icon" class="jis-sign-icon">？</span>
+                            </div>
+                            <div id="jis-alien-react" class="jis-alien-react">👽 エイリアン「枠の色と絵を組み合わせて見せてピポ！」</div>
+                        </div>
+                        <div class="jis-controls-col">
+                            <div class="jis-ctrl-group">
+                                <div class="jis-ctrl-lbl">① JIS基本枠（形と色）を選ぶ</div>
+                                <div class="jis-btn-row" id="jis-frame-btns">
+                                    <button type="button" class="jis-pick-btn" data-frame="order">🔵 青の丸（指示）</button>
+                                    <button type="button" class="jis-pick-btn" data-frame="warn">⚠️ 黄の三角（注意）</button>
+                                    <button type="button" class="jis-pick-btn" data-frame="ban">🚫 赤の丸＋斜線（禁止）</button>
+                                </div>
+                            </div>
+                            <div class="jis-ctrl-group">
+                                <div class="jis-ctrl-lbl">② 中央のピクトグラム絵を選ぶ</div>
+                                <div class="jis-btn-row" id="jis-icon-btns">
+                                    <button type="button" class="jis-pick-btn" data-icon="walk">🚶‍♂️ 立ち入り</button>
+                                    <button type="button" class="jis-pick-btn" data-icon="bolt">⚡ 高圧電流</button>
+                                    <button type="button" class="jis-pick-btn" data-icon="mask">😷 マスク着用</button>
+                                </div>
+                            </div>
+                            <button type="button" id="btn-jis-submit" class="btn-primary-glow">👽 宇宙人にこの標識を見せる！</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="doc-toast">
+                    <img src="./doctor_avatar.jpg" alt="白衣猫ドクター" class="avatar-xs">
+                    <p id="s2-feedback-text">新紙幣の「偽造防止インキ」と「UDの工夫」を引っかけるのが共通テストの定番ピポ！</p>
+                </div>
+
+                <div class="stage-footer">
+                    <button type="button" id="btn-s2-next" class="btn-primary-glow hidden">次へ進む ▶</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== STAGE 3: 色覚・本物音声読み上げ・alt・20vs4項目タイム実験 ==================== -->
+        <section id="screen-stage3" class="screen">
+            <div class="comic-card">
+                <div class="stage-top-bar">
+                    <div>
+                        <span class="stage-kicker">LAB 3 // p.46〜47（実体験シミュレーター）</span>
+                        <h2 id="s3-title" class="stage-heading">色覚シミュレーター＆「赤字は必須」フォーム</h2>
+                    </div>
+                    <div id="s3-progress" class="badge-counter">治療 1 / 4</div>
+                </div>
+
+                <div class="mission-bar">
+                    <span class="mission-step active" id="s3-step1">① 下のシミュレーター／実験を実際に操作</span>
+                    <span class="mission-arrow">▶</span>
+                    <span class="mission-step" id="s3-step2">② 改善処方または実験完了で治療成功！</span>
+                </div>
+
+                <div id="s3-sim-stage" class="sim-stage"></div>
+
+                <div id="s3-fix-panel" class="fix-panel">
+                    <div id="s3-prompt" class="fix-prompt"></div>
+                    <div id="s3-options" class="fix-options"></div>
+                </div>
+
+                <div class="doc-toast">
+                    <img src="./doctor_avatar.jpg" alt="白衣猫ドクター" class="avatar-xs">
+                    <p id="s3-feedback-text">まずシミュレーターを押して「どう困るのか」を目と耳で体感してから処方するニャ！</p>
+                </div>
+
+                <div class="stage-footer">
+                    <button type="button" id="btn-s3-next" class="btn-primary-glow hidden">次の治療へ ▶</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== STAGE 4: 6大情報デザイン概念 仕分け診療所 ==================== -->
+        <section id="screen-stage4" class="screen">
+            <div class="comic-card">
+                <div class="stage-top-bar">
+                    <div>
+                        <span class="stage-kicker">LAB 4 // p.44〜47 総整理</span>
+                        <h2 class="stage-heading">6大情報デザイン概念 仕分け診療所</h2>
+                    </div>
+                    <div id="s4-progress" class="badge-counter">0 / 6 診断済み</div>
+                </div>
+
+                <div class="mission-bar">
+                    <span class="mission-step active" id="s4-step1">① 下の具体例カードをタップ</span>
+                    <span class="mission-arrow">▶</span>
+                    <span class="mission-step" id="s4-step2">② 上の6つの専門用語スロットへ装着！</span>
+                </div>
+
+                <div id="s4-slots" class="slots-grid-6"></div>
+
+                <div class="tray-box">
+                    <div class="tray-label">🩺 診断待ちの具体例カード（タップして選択）</div>
+                    <div id="s4-tray" class="card-tray"></div>
+                </div>
+
+                <div class="doc-toast">
+                    <img src="./doctor_avatar.jpg" alt="白衣猫ドクター" class="avatar-xs">
+                    <p id="s4-feedback-text">「バリアフリー vs UD」「アフォーダンス vs シグニファイア」の区別がつけば完璧ワン！</p>
+                </div>
+
+                <div class="stage-footer">
+                    <button type="button" id="btn-s4-next" class="btn-primary-glow hidden">STAGE 5：共通テスト実践8問へ ▶</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== STAGE 5: 共通テスト実践 8問試験 ==================== -->
+        <section id="screen-stage5" class="screen">
+            <div class="comic-card">
+                <div class="stage-top-bar">
+                    <div>
+                        <span class="stage-kicker" id="exam-mode-label">FINAL EXAM // 共通テスト実践（全8問）</span>
+                        <h2 class="stage-heading">情報デザイン専門医 認定試験</h2>
+                    </div>
+                    <div class="exam-hud">
+                        <span id="exam-timer" class="badge-timer">⏱️ 00:00</span>
+                        <span id="exam-q-counter" class="badge-counter">第 1 問 / 8</span>
+                        <span id="exam-score-badge" class="badge-score">正解: 0</span>
+                    </div>
+                </div>
+
+                <div class="exam-q-box">
+                    <div class="exam-meta">
+                        <span id="exam-topic" class="exam-topic-pill"></span>
+                        <span id="exam-ref" class="exam-ref-pill"></span>
+                    </div>
+                    <p id="exam-question" class="exam-question-text"></p>
+                </div>
+
+                <div id="exam-choices" class="exam-choices"></div>
+
+                <div id="exam-exp-box" class="exam-exp hidden">
+                    <div id="exam-exp-head" class="exam-exp-head"></div>
+                    <p id="exam-exp-body" class="exam-exp-body"></p>
+                    <div class="elim-box">
+                        <div class="elim-title">✂️ 共通テスト消去法・赤ペンチェック（全4択の根拠）</div>
+                        <div id="exam-elim-list" class="elim-list"></div>
+                    </div>
+                    <button type="button" id="btn-exam-next" class="btn-primary-glow">次の問題へ ▶</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 30秒早押し＋2大混同ペア特化タブ ==================== -->
+        <section id="screen-blitz" class="screen">
+            <div class="comic-card">
+                <div class="stage-top-bar">
+                    <div>
+                        <span class="stage-kicker">SPEED DRILL // テスト前1分・弱点ピンポイント特訓</span>
+                        <h2 class="stage-heading">⚡ 30秒・情報デザイン用語フラッシュ連打</h2>
+                    </div>
+                    <div class="exam-hud">
+                        <span id="blitz-score" class="badge-score">0 pts</span>
+                        <span id="blitz-combo" class="badge-counter">0 COMBO</span>
+                    </div>
+                </div>
+
+                <!-- 2大混同ペア特化 切替タブ -->
+                <div class="blitz-mode-tabs">
+                    <button type="button" class="blitz-tab active" data-bmode="all" id="btab-all">⚡ 全22問ミックス</button>
+                    <button type="button" class="blitz-tab" data-bmode="ud_bf" id="btab-ud_bf">🌟 UD vs バリアフリー特化</button>
+                    <button type="button" class="blitz-tab" data-bmode="aff_sig" id="btab-aff_sig">🚪 アフォーダンス vs シグニファイア特化</button>
+                </div>
+
+                <div class="blitz-timer-wrap">
+                    <div class="blitz-timer-row">
+                        <span>残り時間</span>
+                        <strong id="blitz-time-text">30.0s</strong>
+                    </div>
+                    <div class="bar-track"><div id="blitz-time-fill" class="blitz-time-fill" style="width:100%;"></div></div>
+                </div>
+
+                <div id="blitz-play-area" class="blitz-play-area">
+                    <div id="blitz-q" class="blitz-q">準備ができたらスタート！</div>
+                    <div id="blitz-opts" class="blitz-opts"></div>
+                    <div id="blitz-mini-fb" class="blitz-mini-fb"></div>
+                </div>
+
+                <div id="blitz-result-area" class="blitz-result-area hidden">
+                    <h3 id="blitz-res-title">⏱️ タイムアップ！</h3>
+                    <div id="blitz-res-stats" class="blitz-res-stats"></div>
+                    <div class="title-actions">
+                        <button type="button" id="btn-blitz-again" class="btn-blitz">⚡ もう1回 30秒チャレンジ！</button>
+                        <button type="button" id="btn-blitz-to-exam" class="btn-primary-glow">📝 共通テスト8問へ挑む</button>
+                        <button type="button" id="btn-blitz-home" class="btn-ghost">🏠 タイトルへ戻る</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== リザルト＆医師免許＆獲得スタンプ＆完全復習 ==================== -->
+        <section id="screen-result" class="screen">
+            <div class="comic-card">
+                <div class="hero-wrap">
+                    <img src="./clear_clinic.jpg" alt="クソUI病棟脱出＆UD認定祝賀イラスト" class="hero-img">
+                    <span class="hero-badge" id="result-rank-badge">UD CHIEF DOCTOR</span>
+                </div>
+
+                <div id="id-card" class="id-card">
+                    <div class="id-card-top">
+                        <span class="id-org">🏥 KUSO-UI WARD &amp; UD CLINIC // 退院許可＆専門医免許</span>
+                        <span id="id-time-badge" class="id-time-badge">⏱️ 00:00</span>
+                    </div>
+                    <div class="id-card-body">
+                        <img src="./doctor_avatar.jpg" alt="猫ドクター免許写真" class="id-avatar">
+                        <div class="id-info">
+                            <div class="id-title-label">認定されたシュール二つ名</div>
+                            <div id="id-epithet" class="id-epithet">【ダークパターン破壊神】伝説のUD名医</div>
+                            <div id="id-score-line" class="id-score-line">共通テスト実践：8 / 8 問正解</div>
+                            <div class="id-bars">
+                                <div class="id-bar-row"><span>クソUI耐性</span><div class="id-bar-track"><div id="bar-ui" class="id-bar-fill" style="width:100%"></div></div></div>
+                                <div class="id-bar-row"><span>UD・色覚配慮</span><div class="id-bar-track"><div id="bar-ud" class="id-bar-fill" style="width:100%"></div></div></div>
+                                <div class="id-bar-row"><span>ゴロゴロ退院力</span><div class="id-bar-track"><div id="bar-sleep" class="id-bar-fill" style="width:100%"></div></div></div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- 獲得承認スタンプ自動押印シェルフ -->
+                    <div id="id-stamps" class="id-stamps"></div>
+                    <p id="result-comment" class="id-quote">「無事にクソUI病棟から退院できたニャ…金の聴診器より今すぐコタツで14時間ゴロゴロしたいニャ…」</p>
+                </div>
+
+                <div class="passcode-card">
+                    <div class="passcode-label">🔑 Google Classroom 提出用あいことば</div>
+                    <div class="passcode-row">
+                        <code id="passcode-text" class="passcode-val">休日にゴロゴロしたい猫は全員だニャ</code>
+                        <button type="button" id="btn-copy-passcode" class="btn-copy">📋 コピー</button>
+                    </div>
+                    <div id="copy-toast" class="copy-toast"></div>
+                </div>
+
+                <div id="review-section" class="review-section hidden">
+                    <h3>📌 間違えた問題の復習カルテ</h3>
+                    <div id="review-list" class="review-list"></div>
+                </div>
+
+                <div class="result-actions">
+                    <button type="button" id="btn-retry-wrong" class="btn-warn hidden">🔥 間違えた問題だけ再特訓する</button>
+                    <button type="button" id="btn-result-blitz" class="btn-blitz">⚡ 30秒早押し＆混同特訓！</button>
+                    <button type="button" id="btn-retry-exam" class="btn-primary-glow">🔄 8問試験にもう一度挑戦</button>
+                    <button type="button" id="btn-back-title" class="btn-ghost">🏠 タイトルへ戻る</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- クソUIやらかし事故モーダル -->
+    <div id="modal-disaster" class="modal-overlay hidden" role="dialog" aria-modal="true">
+        <div class="modal-card disaster-card">
+            <div class="modal-hdr">
+                <span id="dis-badge" class="dis-badge">NG #01</span>
+                <button type="button" id="btn-close-disaster" class="btn-modal-close">✕ 閉じる</button>
+            </div>
+            <h3 id="dis-title" class="dis-title"></h3>
+            <div class="sim-box">
+                <div id="dis-preview-title" class="sim-title"></div>
+                <div id="dis-preview-body"></div>
+            </div>
+            <div id="dis-lesson" class="dis-lesson"></div>
+            <div class="dis-footer">
+                <span id="dis-ng-unlock" class="dis-unlock-pill">🕵️ やらかし図鑑に記録！</span>
+                <button type="button" id="btn-close-disaster-ok" class="btn-primary-glow">💦 戻って罠を突破する！</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 全やらかし図鑑モーダル（4/4） -->
+    <div id="modal-ng-gallery" class="modal-overlay hidden" role="dialog" aria-modal="true">
+        <div class="modal-card gallery-card">
+            <div class="modal-hdr">
+                <span class="dis-badge">🕵️ クソUIやらかし図鑑（反面教師 4/4 コレクション）</span>
+                <button type="button" id="btn-close-ng" class="btn-modal-close">✕ 閉じる</button>
+            </div>
+            <p class="gallery-sub">LAB 1 の「巨大寄付」「途中ネコCAPTCHA」「二重否定」「逃げる退院ボタン」をあえて体験すると全4種コンプできるニャ！</p>
+            <div id="ng-gallery-banner" class="ng-master-banner hidden">🏆 裏称号解放：全クソUI被害者・反面教師マスター（4/4）！</div>
+            <div id="ng-gallery-list" class="ng-gallery-list"></div>
+        </div>
+    </div>
+
+    <script src="./lego-audio.js"></script>
+    <script src="./lego-ui.js"></script>
+    <script src="./data.js"></script>
+    <script src="./main.js"></script>
+    <script src="./lego-suite.js"></script>
+    <script src="./suite_exam.js"></script>
+</body>
+</html>
