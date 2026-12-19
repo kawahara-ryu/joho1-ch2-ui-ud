@@ -1313,6 +1313,80 @@
         renderExamQuestion();
     }
 
+    function buildExamVisual(q) {
+        const tp = (q && q.topic) || '';
+        if (tp.includes('バリアフリー')) {
+            return `<svg viewBox="0 0 540 94" role="img" aria-label="バリアフリーとユニバーサルデザイン比較図">
+                <rect x="14" y="12" width="246" height="70" rx="8" fill="#1E293B" stroke="#38BDF8" stroke-width="1.6"/>
+                <text x="137" y="36" font-size="11.5" font-weight="900" fill="#7DD3FC" text-anchor="middle">情報バリアフリー</text>
+                <text x="137" y="57" font-size="10" fill="#E2E8F0" text-anchor="middle">既存の障壁（バリア）を後から除く</text>
+                <rect x="280" y="12" width="246" height="70" rx="8" fill="#1E293B" stroke="#22C55E" stroke-width="1.6"/>
+                <text x="403" y="36" font-size="11.5" font-weight="900" fill="#86EFAC" text-anchor="middle">ユニバーサルデザイン(UD)</text>
+                <text x="403" y="57" font-size="10" fill="#E2E8F0" text-anchor="middle">最初から誰にでも使いやすく設計</text>
+            </svg>`;
+        }
+        if (tp.includes('新紙幣')) {
+            return `<svg viewBox="0 0 540 88" role="img" aria-label="2024年新紙幣の3工夫図">
+                <rect x="12" y="12" width="164" height="64" rx="8" fill="#1E293B" stroke="#FACC15" stroke-width="1.5"/><text x="94" y="40" font-size="19" font-weight="900" fill="#FEF08A" text-anchor="middle">10000</text><text x="94" y="62" font-size="10" fill="#E2E8F0" text-anchor="middle">大きな額面数字</text>
+                <rect x="188" y="12" width="164" height="64" rx="8" fill="#1E293B" stroke="#38BDF8" stroke-width="1.5"/><g fill="#38BDF8"><rect x="236" y="24" width="6" height="20" rx="2"/><rect x="248" y="24" width="6" height="20" rx="2"/><rect x="260" y="24" width="6" height="20" rx="2"/><rect x="272" y="24" width="6" height="20" rx="2"/><rect x="284" y="24" width="6" height="20" rx="2"/><rect x="296" y="24" width="6" height="20" rx="2"/></g><text x="270" y="62" font-size="10" fill="#E2E8F0" text-anchor="middle">触れる凸凹マーク</text>
+                <rect x="364" y="12" width="164" height="64" rx="8" fill="#1E293B" stroke="#A855F7" stroke-width="1.5"/><circle cx="446" cy="34" r="12" fill="#7E22CE" stroke="#E879F9" stroke-width="2" stroke-dasharray="3 2"/><text x="446" y="38" font-size="9.5" font-weight="900" fill="#FFF" text-anchor="middle">UV</text><text x="446" y="62" font-size="10" fill="#E2E8F0" text-anchor="middle">UV発光パールインキ</text>
+            </svg>`;
+        }
+        if (tp.includes('ピクトグラム')) {
+            return `<svg viewBox="0 0 540 84" role="img" aria-label="JIS安全色4色分類図">
+                <rect x="12" y="14" width="122" height="56" rx="8" fill="#7F1D1D" stroke="#EF4444" stroke-width="1.8"/><text x="73" y="38" font-size="12" font-weight="900" fill="#FECACA" text-anchor="middle">赤</text><text x="73" y="56" font-size="10" fill="#FFF" text-anchor="middle">禁止・防火・停止</text>
+                <rect x="143" y="14" width="122" height="56" rx="8" fill="#713F12" stroke="#FACC15" stroke-width="1.8"/><text x="204" y="38" font-size="12" font-weight="900" fill="#FEF08A" text-anchor="middle">黄</text><text x="204" y="56" font-size="10" fill="#FFF" text-anchor="middle">注意・警戒</text>
+                <rect x="274" y="14" width="122" height="56" rx="8" fill="#052E16" stroke="#22C55E" stroke-width="1.8"/><text x="335" y="38" font-size="12" font-weight="900" fill="#86EFAC" text-anchor="middle">緑</text><text x="335" y="56" font-size="10" fill="#FFF" text-anchor="middle">安全・避難・誘導</text>
+                <rect x="405" y="14" width="123" height="56" rx="8" fill="#1E3A8A" stroke="#38BDF8" stroke-width="1.8"/><text x="466" y="38" font-size="12" font-weight="900" fill="#BAE6FD" text-anchor="middle">青</text><text x="466" y="56" font-size="10" fill="#FFF" text-anchor="middle">指示・義務</text>
+            </svg>`;
+        }
+        if (tp.includes('カラーUD')) {
+            return `<svg viewBox="0 0 540 90" role="img" aria-label="CUD配色とalt代替テキスト図">
+                <rect x="14" y="12" width="246" height="66" rx="8" fill="#450A0A" stroke="#EF4444" stroke-width="1.6"/>
+                <text x="137" y="36" font-size="11" font-weight="900" fill="#FCA5A5" text-anchor="middle">× 色だけ・alt属性なし</text>
+                <text x="137" y="58" font-size="10" fill="#FECACA" text-anchor="middle">色覚差・読上ソフトで情報欠落</text>
+                <rect x="280" y="12" width="246" height="66" rx="8" fill="#052E16" stroke="#22C55E" stroke-width="1.6"/>
+                <text x="403" y="36" font-size="11" font-weight="900" fill="#86EFAC" text-anchor="middle">○ 青×橙＋形・記号＋alt</text>
+                <text x="403" y="58" font-size="10" fill="#BBF7D0" text-anchor="middle">誰にでも等しく伝わる！</text>
+            </svg>`;
+        }
+        if (tp.includes('音声読み上げ')) {
+            return `<svg viewBox="0 0 540 96" role="img" aria-label="読み上げに配慮したHTML表構造比較図">
+                <rect x="14" y="12" width="246" height="72" rx="8" fill="#450A0A" stroke="#EF4444" stroke-width="1.6"/>
+                <text x="137" y="29" font-size="10.5" font-weight="900" fill="#FCA5A5" text-anchor="middle">× セル結合が複雑</text>
+                <rect x="34" y="38" width="94" height="34" fill="#7F1D1D" stroke="#FCA5A5"/><text x="81" y="59" font-size="9.5" fill="#FFF" text-anchor="middle">結合セル</text>
+                <rect x="128" y="38" width="112" height="17" fill="#7F1D1D" stroke="#FCA5A5"/><rect x="128" y="55" width="112" height="17" fill="#7F1D1D" stroke="#FCA5A5"/>
+                <rect x="280" y="12" width="246" height="72" rx="8" fill="#052E16" stroke="#22C55E" stroke-width="1.6"/>
+                <text x="403" y="29" font-size="10.5" font-weight="900" fill="#86EFAC" text-anchor="middle">○ 単純格子＋th見出し</text>
+                <rect x="300" y="38" width="102" height="17" fill="#14532D" stroke="#86EFAC"/><text x="351" y="50" font-size="9" fill="#FEF08A" text-anchor="middle">&lt;th&gt;項目</text>
+                <rect x="402" y="38" width="102" height="17" fill="#14532D" stroke="#86EFAC"/><text x="453" y="50" font-size="9" fill="#FEF08A" text-anchor="middle">&lt;th&gt;値</text>
+                <rect x="300" y="55" width="102" height="17" fill="#0F172A" stroke="#86EFAC"/><rect x="402" y="55" width="102" height="17" fill="#0F172A" stroke="#86EFAC"/>
+            </svg>`;
+        }
+        if (tp.includes('UI/UX')) {
+            return `<svg viewBox="0 0 540 88" role="img" aria-label="UIとUXおよびメニュー数の記憶特性図">
+                <rect x="14" y="14" width="246" height="60" rx="8" fill="#1E293B" stroke="#38BDF8" stroke-width="1.6"/>
+                <text x="137" y="36" font-size="11.5" font-weight="900" fill="#7DD3FC" text-anchor="middle">UI（接点・操作画面）</text><text x="137" y="56" font-size="10" fill="#CBD5E1" text-anchor="middle">ボタン・メニュー・配置</text>
+                <rect x="280" y="14" width="246" height="60" rx="8" fill="#1E293B" stroke="#F472B6" stroke-width="1.6"/>
+                <text x="403" y="36" font-size="11.5" font-weight="900" fill="#F9A8D4" text-anchor="middle">UX（体験全体）</text><text x="403" y="56" font-size="10" fill="#CBD5E1" text-anchor="middle">迷わず快適だったか（満足度）</text>
+            </svg>`;
+        }
+        if (tp.includes('二重否定')) {
+            return `<svg viewBox="0 0 540 90" role="img" aria-label="二重否定UIの罠と分かりやすい表示比較図">
+                <rect x="14" y="12" width="246" height="66" rx="8" fill="#450A0A" stroke="#EF4444" stroke-width="1.6"/>
+                <text x="137" y="36" font-size="11" font-weight="900" fill="#FCA5A5" text-anchor="middle">× 二重否定の罠ボタン</text><text x="137" y="58" font-size="10.5" fill="#FECACA" text-anchor="middle">「削除を取り消さない」</text>
+                <rect x="280" y="12" width="246" height="66" rx="8" fill="#052E16" stroke="#22C55E" stroke-width="1.6"/>
+                <text x="403" y="36" font-size="11" font-weight="900" fill="#86EFAC" text-anchor="middle">○ 明確なシグニファイア</text><text x="403" y="58" font-size="10.5" fill="#BBF7D0" text-anchor="middle">「削除する」/「やめる」</text>
+            </svg>`;
+        }
+        return `<svg viewBox="0 0 540 90" role="img" aria-label="ダークパターンとファインダビリティ比較図">
+            <rect x="14" y="12" width="246" height="66" rx="8" fill="#450A0A" stroke="#EF4444" stroke-width="1.6"/>
+            <text x="137" y="36" font-size="11" font-weight="900" fill="#FCA5A5" text-anchor="middle">× ダークパターン例</text><text x="137" y="58" font-size="10" fill="#FECACA" text-anchor="middle">解約ボタンを極小＆薄色で隠す</text>
+            <rect x="280" y="12" width="246" height="66" rx="8" fill="#052E16" stroke="#22C55E" stroke-width="1.6"/>
+            <text x="403" y="36" font-size="11" font-weight="900" fill="#86EFAC" text-anchor="middle">○ 高いファインダビリティ</text><text x="403" y="58" font-size="10" fill="#BBF7D0" text-anchor="middle">探している機能がすぐ見つかる</text>
+        </svg>`;
+    }
+
     function renderExamQuestion() {
         const q = examPool[examIdx];
         const qCounter = document.getElementById('exam-q-counter');
@@ -1328,6 +1402,16 @@
         if (topicEl) topicEl.textContent = q.topic;
         if (refEl) refEl.textContent = q.ref;
         if (qText) qText.textContent = q.question;
+        if (qText && qText.parentNode) {
+            let visEl = document.getElementById('exam-q-visual');
+            if (!visEl) {
+                visEl = document.createElement('div');
+                visEl.id = 'exam-q-visual';
+                visEl.className = 'exam-q-visual';
+                qText.insertAdjacentElement('afterend', visEl);
+            }
+            visEl.innerHTML = buildExamVisual(q);
+        }
         if (expBox) expBox.classList.add('hidden');
 
         const indexed = shuffled(q.choices.map((text, origIdx) => ({
